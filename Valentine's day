@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kaninika ❤️</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Poppins:wght@300;500;700&display=swap" rel="stylesheet">
+
+<style>
+body {
+    margin: 0;
+    padding: 0;
+    font-family: 'Poppins', sans-serif;
+    background: linear-gradient(to bottom, #000428, #004e92);
+    color: white;
+    text-align: center;
+    overflow-x: hidden;
+}
+
+/* Star Background */
+.stars {
+    position: fixed;
+    width: 100%;
+    height: 100%;
+    background: url('https://i.ibb.co/6bQbF7D/stars.png');
+    background-size: cover;
+    z-index: -1;
+    animation: twinkle 8s infinite alternate;
+}
+
+@keyframes twinkle {
+    from { opacity: 0.7; }
+    to { opacity: 1; }
+}
+
+h1 {
+    font-family: 'Great Vibes', cursive;
+    font-size: 60px;
+    margin-top: 50px;
+    color: #ff4b6e;
+    text-shadow: 0 0 20px pink;
+}
+
+.section {
+    padding: 40px 20px;
+}
+
+.timeline {
+    max-width: 600px;
+    margin: auto;
+    text-align: left;
+}
+
+.timeline p {
+    background: rgba(255,255,255,0.1);
+    padding: 15px;
+    border-radius: 15px;
+    margin: 10px 0;
+}
+
+button {
+    padding: 12px 30px;
+    font-size: 18px;
+    border: none;
+    border-radius: 30px;
+    cursor: pointer;
+    margin: 10px;
+    transition: 0.3s;
+}
+
+.yes {
+    background: #ff4b6e;
+    color: white;
+}
+
+.no {
+    background: white;
+    color: #ff4b6e;
+    position: absolute;
+}
+
+button:hover {
+    transform: scale(1.1);
+}
+
+/* Slideshow */
+.slideshow img {
+    width: 250px;
+    height: 300px;
+    border-radius: 20px;
+    box-shadow: 0 0 20px pink;
+}
+
+/* Floating hearts */
+.heart {
+    position: absolute;
+    font-size: 20px;
+    color: #ff4b6e;
+    animation: float 6s linear infinite;
+}
+
+@keyframes float {
+    0% { transform: translateY(100vh); opacity: 1; }
+    100% { transform: translateY(-10vh); opacity: 0; }
+}
+
+.hidden {
+    display: none;
+    font-size: 24px;
+    margin-top: 20px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="stars"></div>
+
+<!-- Background Music -->
+<audio autoplay loop>
+    <source src="YOUR_ROMANTIC_SONG_LINK.mp3" type="audio/mp3">
+</audio>
+
+<h1>Anik ❤️ Kaninika</h1>
+
+<div class="section">
+    <h2>Happy Valentine's Day 💕</h2>
+    <p>
+        You are my moon in the darkest sky,  
+        my peace in every storm,  
+        and my forever happiness.  
+        Even Bunty knows how much I love you 🐶❤️
+    </p>
+</div>
+
+<div class="section">
+    <h2>Our Love Story 💖</h2>
+    <div class="timeline">
+        <p>✨ The day we started talking — My life changed.</p>
+        <p>🌸 The first time you smiled at me — I was gone.</p>
+        <p>💞 Every moment with you — My favorite memory.</p>
+        <p>💍 Today — I choose you forever.</p>
+    </div>
+</div>
+
+<div class="section slideshow">
+    <h2>Our Beautiful Moments 📸</h2>
+    <!-- Replace image links with your real photos -->
+    <img id="slide" src="https://via.placeholder.com/250x300" />
+</div>
+
+<div class="section">
+    <h2>Will You Be Mine Forever? 💍</h2>
+    <button class="yes" onclick="yesClicked()">YES 💖</button>
+    <button class="no" id="noBtn" onmouseover="moveButton()">NO 😏</button>
+
+    <div class="hidden" id="finalMessage">
+        You just made me the happiest person alive 😭❤️  
+        I love you forever, Kaninika.  
+        — Anik 💖
+    </div>
+</div>
+
+<script>
+function yesClicked() {
+    document.getElementById("finalMessage").style.display = "block";
+}
+
+function moveButton() {
+    const button = document.getElementById("noBtn");
+    button.style.top = Math.random() * window.innerHeight + "px";
+    button.style.left = Math.random() * window.innerWidth + "px";
+}
+
+/* Floating hearts */
+function createHeart() {
+    const heart = document.createElement("div");
+    heart.classList.add("heart");
+    heart.innerHTML = "❤️";
+    heart.style.left = Math.random() * 100 + "vw";
+    heart.style.fontSize = Math.random() * 20 + 15 + "px";
+    document.body.appendChild(heart);
+
+    setTimeout(() => {
+        heart.remove();
+    }, 6000);
+}
+setInterval(createHeart, 400);
+
+/* Slideshow */
+const images = [
+    "https://via.placeholder.com/250x300",
+    "https://via.placeholder.com/250x300/ff4b6e",
+    "https://via.placeholder.com/250x300/000000"
+];
+
+let index = 0;
+setInterval(() => {
+    index = (index + 1) % images.length;
+    document.getElementById("slide").src = images[index];
+}, 3000);
+</script>
+
+</body>
+</html>
